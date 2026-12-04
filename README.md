@@ -71,6 +71,14 @@ The test cases exercise the supported Swara Sandhi transformations and verify ca
 
 The system is dictionary-dependent: a constituent word absent from the dictionary cannot be validated.
 
+## Dictionary Dependency and Scope
+
+The algorithm validates candidate splits using a predefined dictionary stored in Forward and Reversed Tries. Both constituent words must be represented in the dictionary for a candidate split to be accepted.
+
+Consequently, a linguistically valid Sandhi Vichheda may not be returned if either constituent word is absent from the supplied dictionary. An unsuccessful query therefore does not necessarily imply that the input has no valid grammatical split.
+
+The current implementation focuses on Swara Sandhi, supports two-word decomposition, and returns the first valid split encountered during traversal rather than enumerating all possible segmentations.
+
 ## Project Structure
 
 - `core/` — Numerical representation, Sandhi engine and storage management.
